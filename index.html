@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#e2401c">
+  <title>어쩌다 떡볶이 · 오늘의 할 일</title>
+  <style>
+    :root {
+      --red: #e2401c;
+      --red-dark: #b8300f;
+      --orange: #ff8a3d;
+      --bg: #fff5ef;
+      --card: #ffffff;
+      --text: #2b1d16;
+      --muted: #9a8579;
+      --line: #f1e1d7;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-text-size-adjust: 100%;
+      word-break: keep-all;
+    }
+    .wrap {
+      max-width: 480px;
+      margin: 0 auto;
+      padding: 0 16px calc(32px + env(safe-area-inset-bottom));
+    }
+    header {
+      background: linear-gradient(135deg, var(--red), var(--orange));
+      color: #fff;
+      padding: calc(24px + env(safe-area-inset-top)) 20px 56px;
+      border-radius: 0 0 28px 28px;
+    }
+    header .inner { max-width: 440px; margin: 0 auto; }
+    .brand { font-size: 15px; font-weight: 600; opacity: .9; margin: 0; }
+    h1 { font-size: 28px; margin: 2px 0 6px; letter-spacing: -0.5px; }
+    .date { margin: 0; font-size: 15px; opacity: .95; }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      box-shadow: 0 6px 20px rgba(150, 60, 20, .08);
+      padding: 18px;
+    }
+    .progress-card { margin-top: -36px; position: relative; }
+    .progress-text { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .progress-text strong { font-size: 17px; }
+    .progress-text span { color: var(--muted); font-size: 14px; }
+    .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+    .bar > div {
+      height: 100%; width: 0;
+      background: linear-gradient(90deg, var(--orange), var(--red));
+      border-radius: 99px;
+      transition: width .3s ease;
+    }
+
+    form { display: flex; gap: 8px; margin: 16px 0; }
+    form input {
+      flex: 1; min-width: 0;
+      font: inherit; font-size: 16px;
+      padding: 0 16px; height: 52px;
+      border: 2px solid var(--line); border-radius: 14px;
+      background: #fff; color: var(--text);
+      outline: none;
+    }
+    form input:focus { border-color: var(--orange); }
+    form button {
+      flex: none;
+      height: 52px; padding: 0 20px;
+      font: inherit; font-weight: 700; font-size: 16px;
+      color: #fff; background: var(--red);
+      border: none; border-radius: 14px; cursor: pointer;
+    }
+    form button:active { background: var(--red-dark); }
+
+    ul { list-style: none; margin: 0; padding: 0; }
+    .list.card { padding: 6px 0; }
+    li {
+      display: flex; align-items: center; gap: 4px;
+      min-height: 60px; padding: 0 6px 0 4px;
+      border-bottom: 1px solid var(--line);
+    }
+    li:last-child { border-bottom: none; }
+    li label {
+      flex: 1; display: flex; align-items: center; gap: 12px;
+      min-height: 60px; padding: 8px 10px; cursor: pointer;
+    }
+    li input[type="checkbox"] {
+      appearance: none; -webkit-appearance: none;
+      flex: none; width: 28px; height: 28px; margin: 0;
+      border: 2.5px solid #e4c9b9; border-radius: 9px;
+      display: grid; place-content: center; cursor: pointer;
+      transition: background .15s, border-color .15s;
+    }
+    li input[type="checkbox"]::after {
+      content: ""; width: 7px; height: 13px;
+      border: solid #fff; border-width: 0 3px 3px 0;
+      transform: rotate(45deg) translate(-1px, -1px) scale(0);
+      transition: transform .15s;
+    }
+    li input[type="checkbox"]:checked { background: var(--red); border-color: var(--red); }
+    li input[type="checkbox"]:checked::after { transform: rotate(45deg) translate(-1px, -1px) scale(1); }
+    li .text { flex: 1; overflow-wrap: anywhere; }
+    li.done .text { color: var(--muted); text-decoration: line-through; }
+    li .del {
+      flex: none; width: 44px; height: 44px;
+      border: none; background: none; border-radius: 12px;
+      color: #c9b2a5; font-size: 20px; cursor: pointer;
+    }
+    li .del:active { background: var(--bg); color: var(--red); }
+
+    .empty { text-align: center; color: var(--muted); padding: 36px 16px; }
+    .empty .emoji { font-size: 40px; display: block; margin-bottom: 6px; }
+
+    .clear {
+      display: block; width: 100%; margin-top: 16px;
+      height: 48px; font: inherit; font-size: 15px; font-weight: 600;
+      color: var(--red); background: transparent;
+      border: 2px dashed #f0c4ae; border-radius: 14px; cursor: pointer;
+    }
+    .clear[hidden] { display: none; }
+    .note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="inner">
+      <p class="brand">어쩌다 떡볶이 🌶️</p>
+      <h1>오늘의 할 일</h1>
+      <p class="date" id="today"></p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="card progress-card" aria-live="polite">
+      <div class="progress-text">
+        <strong id="progressLabel">할 일이 없어요</strong>
+        <span id="progressPct"></span>
+      </div>
+      <div class="bar"><div id="bar"></div></div>
+    </section>
+
+    <form id="form" autocomplete="off">
+      <input id="input" type="text" placeholder="예: 어묵 육수 끓이기" maxlength="100" aria-label="새 할 일" enterkeyhint="done">
+      <button type="submit">추가</button>
+    </form>
+
+    <section class="card list">
+      <ul id="list"></ul>
+      <div class="empty" id="empty">
+        <span class="emoji">🍢</span>
+        오늘 할 일을 추가해 보세요
+      </div>
+    </section>
+
+    <button class="clear" id="clear" type="button" hidden>완료 항목 지우기</button>
+
+    <p class="note">완료한 일은 다음 날 자동으로 정리돼요.<br>목록은 이 기기에만 저장됩니다.</p>
+  </main>
+
+  <script>
+    (function () {
+      var KEY = 'eojjeoda-todos';
+      var DATE_KEY = 'eojjeoda-last-date';
+
+      function todayKey() {
+        var d = new Date();
+        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+      }
+
+      function load() {
+        try {
+          var data = JSON.parse(localStorage.getItem(KEY));
+          return Array.isArray(data) ? data : [];
+        } catch (e) { return []; }
+      }
+
+      function save() {
+        try { localStorage.setItem(KEY, JSON.stringify(todos)); } catch (e) {}
+      }
+
+      var todos = load();
+
+      // 날짜가 바뀌었으면 완료한 항목만 정리
+      function rollover() {
+        var today = todayKey();
+        var last = localStorage.getItem(DATE_KEY);
+        if (last && last !== today) {
+          todos = todos.filter(function (t) { return !t.done; });
+          save();
+        }
+        localStorage.setItem(DATE_KEY, today);
+      }
+
+      var $ = function (id) { return document.getElementById(id); };
+      var list = $('list'), empty = $('empty'), input = $('input'), clearBtn = $('clear');
+
+      function renderDate() {
+        var d = new Date();
+        var days = ['일', '월', '화', '수', '목', '금', '토'];
+        $('today').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ')';
+      }
+
+      function render() {
+        list.textContent = '';
+        var sorted = todos.slice().sort(function (a, b) {
+          return (a.done - b.done) || (a.createdAt - b.createdAt);
+        });
+
+        sorted.forEach(function (t) {
+          var li = document.createElement('li');
+          if (t.done) li.className = 'done';
+
+          var label = document.createElement('label');
+          var cb = document.createElement('input');
+          cb.type = 'checkbox';
+          cb.checked = t.done;
+          cb.addEventListener('change', function () {
+            t.done = cb.checked;
+            save(); render();
+          });
+          var span = document.createElement('span');
+          span.className = 'text';
+          span.textContent = t.text;
+          label.appendChild(cb);
+          label.appendChild(span);
+
+          var del = document.createElement('button');
+          del.className = 'del';
+          del.type = 'button';
+          del.textContent = '✕';
+          del.setAttribute('aria-label', '"' + t.text + '" 삭제');
+          del.addEventListener('click', function () {
+            todos = todos.filter(function (x) { return x.id !== t.id; });
+            save(); render();
+          });
+
+          li.appendChild(label);
+          li.appendChild(del);
+          list.appendChild(li);
+        });
+
+        var total = todos.length;
+        var done = todos.filter(function (t) { return t.done; }).length;
+        empty.hidden = total > 0;
+        clearBtn.hidden = done === 0;
+
+        var pct = total ? Math.round(done / total * 100) : 0;
+        $('bar').style.width = pct + '%';
+        if (!total) {
+          $('progressLabel').textContent = '할 일이 없어요';
+          $('progressPct').textContent = '';
+        } else if (done === total) {
+          $('progressLabel').textContent = '모두 완료! 수고하셨어요 🎉';
+          $('progressPct').textContent = '100%';
+        } else {
+          $('progressLabel').textContent = total + '개 중 ' + done + '개 완료';
+          $('progressPct').textContent = pct + '%';
+        }
+      }
+
+      $('form').addEventListener('submit', function (e) {
+        e.preventDefault();
+        var text = input.value.trim();
+        if (!text) { input.focus(); return; }
+        todos.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), text: text, done: false, createdAt: Date.now() });
+        input.value = '';
+        save(); render();
+        input.focus();
+      });
+
+      clearBtn.addEventListener('click', function () {
+        if (!confirm('완료한 항목을 모두 지울까요?')) return;
+        todos = todos.filter(function (t) { return !t.done; });
+        save(); render();
+      });
+
+      // 페이지를 켜둔 채로 날짜가 바뀌는 경우 대비
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible') { rollover(); renderDate(); render(); }
+      });
+
+      rollover();
+      renderDate();
+      render();
+    })();
+  </script>
+</body>
+</html>
