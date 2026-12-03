@@ -4,28 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#e2401c">
-  <title>어쩌다 떡볶이 · 오늘의 할 일</title>
+  <title>오늘의 할 일</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
   <style>
+    /*
+      VOICE: 분식집 주방의 다정한 체크리스트, 짧고 친근하게
+      IDEA: 주방 벽에 붙은 주문표처럼 하나씩 체크하는 목록
+      PICTURE: 목록 자체가 그림, 비었을 때는 떡꼬치 그림
+      COLOUR and TYPE: 고추장 빨강 + 주황, 흰 카드 / 제목 Jua, 본문 시스템 한글
+      LAYOUT: 한 줄 세로, 최대 480px, 휴대폰 우선
+    */
     :root {
+      color-scheme: light dark;
       --red: #e2401c;
       --red-dark: #b8300f;
       --orange: #ff8a3d;
-      --bg: #fff5ef;
-      --card: #ffffff;
-      --text: #2b1d16;
-      --muted: #9a8579;
-      --line: #f1e1d7;
+      --bg: light-dark(#fff5ef, #1c1411);
+      --card: light-dark(#ffffff, #2a1e19);
+      --ink: light-dark(#2b1d16, #f6ebe4);
+      --muted: light-dark(#8c766a, #b39d90);
+      --line: light-dark(#f1e1d7, #3d2d26);
+      --box: light-dark(#e4c9b9, #6b5348);
+      --shadow: light-dark(rgba(150, 60, 20, .08), rgba(0, 0, 0, .35));
     }
-    * { box-sizing: border-box; }
+    :root[data-theme=light] { color-scheme: light; }
+    :root[data-theme=dark] { color-scheme: dark; }
+    * { box-sizing: border-box; min-width: 0; }
     html, body { margin: 0; padding: 0; }
     body {
       background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
-      font-size: 16px;
-      line-height: 1.5;
+      color: var(--ink);
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Segoe UI", sans-serif;
       -webkit-text-size-adjust: 100%;
       word-break: keep-all;
+      overflow-x: clip;
     }
     .wrap {
       max-width: 480px;
@@ -39,20 +53,20 @@
       border-radius: 0 0 28px 28px;
     }
     header .inner { max-width: 440px; margin: 0 auto; }
-    .brand { font-size: 15px; font-weight: 600; opacity: .9; margin: 0; }
-    h1 { font-size: 28px; margin: 2px 0 6px; letter-spacing: -0.5px; }
+    .brand { font-size: 15px; font-weight: 600; opacity: .92; margin: 0; }
+    h1 { font-family: "Jua", sans-serif; font-weight: 400; font-size: 36px; line-height: 1.1; margin: 4px 0 6px; }
     .date { margin: 0; font-size: 15px; opacity: .95; }
 
     .card {
       background: var(--card);
       border-radius: 20px;
-      box-shadow: 0 6px 20px rgba(150, 60, 20, .08);
+      box-shadow: 0 6px 20px var(--shadow);
       padding: 18px;
     }
     .progress-card { margin-top: -36px; position: relative; }
-    .progress-text { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+    .progress-text { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 10px; }
     .progress-text strong { font-size: 17px; }
-    .progress-text span { color: var(--muted); font-size: 14px; }
+    .progress-text span { color: var(--muted); font-size: 14px; white-space: nowrap; }
     .bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
     .bar > div {
       height: 100%; width: 0;
@@ -63,20 +77,23 @@
 
     form { display: flex; gap: 8px; margin: 16px 0; }
     form input {
-      flex: 1; min-width: 0;
+      flex: 1;
       font: inherit; font-size: 16px;
       padding: 0 16px; height: 52px;
       border: 2px solid var(--line); border-radius: 14px;
-      background: #fff; color: var(--text);
+      background: var(--card); color: var(--ink);
       outline: none;
     }
+    form input::placeholder { color: var(--muted); }
     form input:focus { border-color: var(--orange); }
+    button { font: inherit; cursor: pointer; }
+    button:focus-visible, input:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
     form button {
       flex: none;
       height: 52px; padding: 0 20px;
-      font: inherit; font-weight: 700; font-size: 16px;
+      font-weight: 700; font-size: 16px;
       color: #fff; background: var(--red);
-      border: none; border-radius: 14px; cursor: pointer;
+      border: none; border-radius: 14px;
     }
     form button:active { background: var(--red-dark); }
 
@@ -95,7 +112,7 @@
     li input[type="checkbox"] {
       appearance: none; -webkit-appearance: none;
       flex: none; width: 28px; height: 28px; margin: 0;
-      border: 2.5px solid #e4c9b9; border-radius: 9px;
+      border: 2.5px solid var(--box); border-radius: 9px;
       display: grid; place-content: center; cursor: pointer;
       transition: background .15s, border-color .15s;
     }
@@ -112,27 +129,51 @@
     li .del {
       flex: none; width: 44px; height: 44px;
       border: none; background: none; border-radius: 12px;
-      color: #c9b2a5; font-size: 20px; cursor: pointer;
+      color: var(--box); font-size: 20px;
     }
     li .del:active { background: var(--bg); color: var(--red); }
 
-    .empty { text-align: center; color: var(--muted); padding: 36px 16px; }
-    .empty .emoji { font-size: 40px; display: block; margin-bottom: 6px; }
+    .empty { text-align: center; color: var(--muted); padding: 28px 16px 32px; }
+    .empty svg { display: block; width: 120px; height: 90px; margin: 0 auto 8px; }
 
+    .clear-row { margin-top: 16px; }
     .clear {
-      display: block; width: 100%; margin-top: 16px;
-      height: 48px; font: inherit; font-size: 15px; font-weight: 600;
+      display: block; width: 100%;
+      height: 48px; font-size: 15px; font-weight: 600;
       color: var(--red); background: transparent;
-      border: 2px dashed #f0c4ae; border-radius: 14px; cursor: pointer;
+      border: 2px dashed light-dark(#f0c4ae, #6b3a28); border-radius: 14px;
     }
-    .clear[hidden] { display: none; }
+    .confirm {
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 8px 8px 16px; border-radius: 14px;
+      background: var(--card); box-shadow: 0 6px 20px var(--shadow);
+    }
+    .confirm p { flex: 1; margin: 0; font-weight: 600; }
+    .confirm button { height: 44px; padding: 0 14px; border-radius: 12px; border: none; font-weight: 700; }
+    .confirm .yes { background: var(--red); color: #fff; }
+    .confirm .no { background: var(--line); color: var(--ink); }
+    [hidden] { display: none !important; }
+
+    .toast {
+      position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+      transform: translateX(-50%);
+      display: flex; align-items: center; gap: 12px;
+      width: min(440px, calc(100% - 32px));
+      padding: 8px 8px 8px 16px; border-radius: 14px;
+      background: light-dark(#2b1d16, #f6ebe4); color: light-dark(#fff, #2b1d16);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+    }
+    .toast span { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .toast button { flex: none; height: 40px; padding: 0 14px; border: none; border-radius: 10px; background: var(--orange); color: #2b1d16; font-weight: 700; }
+
     .note { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
+    @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
   </style>
 </head>
 <body>
   <header>
     <div class="inner">
-      <p class="brand">어쩌다 떡볶이 🌶️</p>
+      <p class="brand">어쩌다 떡볶이</p>
       <h1>오늘의 할 일</h1>
       <p class="date" id="today"></p>
     </div>
@@ -155,142 +196,193 @@
     <section class="card list">
       <ul id="list"></ul>
       <div class="empty" id="empty">
-        <span class="emoji">🍢</span>
+        <svg viewBox="0 0 120 90" aria-hidden="true">
+          <line x1="10" y1="80" x2="112" y2="12" stroke="#c99a6b" stroke-width="4" stroke-linecap="round"/>
+          <g transform="rotate(-33.7 60 46)">
+            <rect x="18" y="34" width="22" height="24" rx="10" fill="#e2401c"/>
+            <rect x="44" y="34" width="22" height="24" rx="10" fill="#e2401c"/>
+            <rect x="70" y="34" width="22" height="24" rx="10" fill="#e2401c"/>
+            <rect x="22" y="37" width="7" height="6" rx="3" fill="#ff9a6b" opacity=".8"/>
+            <rect x="48" y="37" width="7" height="6" rx="3" fill="#ff9a6b" opacity=".8"/>
+            <rect x="74" y="37" width="7" height="6" rx="3" fill="#ff9a6b" opacity=".8"/>
+          </g>
+        </svg>
         오늘 할 일을 추가해 보세요
       </div>
     </section>
 
-    <button class="clear" id="clear" type="button" hidden>완료 항목 지우기</button>
+    <div class="clear-row" id="clearRow" hidden>
+      <button class="clear" id="clear" type="button">완료 항목 지우기</button>
+      <div class="confirm" id="confirm" hidden>
+        <p>완료한 항목을 지울까요?</p>
+        <button class="no" id="confirmNo" type="button">취소</button>
+        <button class="yes" id="confirmYes" type="button">지우기</button>
+      </div>
+    </div>
 
     <p class="note">완료한 일은 다음 날 자동으로 정리돼요.<br>목록은 이 기기에만 저장됩니다.</p>
   </main>
 
+  <div class="toast" id="toast" role="status" hidden>
+    <span id="toastText"></span>
+    <button id="undo" type="button">되돌리기</button>
+  </div>
+
   <script>
-    (function () {
-      var KEY = 'eojjeoda-todos';
-      var DATE_KEY = 'eojjeoda-last-date';
+  {
+    const KEY = 'eojjeoda-todos';
+    const DATE_KEY = 'eojjeoda-last-date';
 
-      function todayKey() {
-        var d = new Date();
-        return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const store = {
+      get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+      set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+    };
+
+    const todayKey = () => {
+      const d = new Date();
+      return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    };
+
+    const load = () => {
+      try {
+        const data = JSON.parse(store.get(KEY));
+        return Array.isArray(data) ? data.filter(t => t && typeof t.text === 'string') : [];
+      } catch (e) { return []; }
+    };
+
+    let todos = load();
+    let lastDeleted = null;
+    let toastTimer = null;
+
+    const save = () => store.set(KEY, JSON.stringify(todos));
+
+    // 날짜가 바뀌었으면 완료한 항목만 정리
+    const rollover = () => {
+      const today = todayKey();
+      const last = store.get(DATE_KEY);
+      if (last && last !== today) {
+        todos = todos.filter(t => !t.done);
+        save();
       }
+      store.set(DATE_KEY, today);
+    };
 
-      function load() {
-        try {
-          var data = JSON.parse(localStorage.getItem(KEY));
-          return Array.isArray(data) ? data : [];
-        } catch (e) { return []; }
-      }
+    const $ = id => document.getElementById(id);
+    const list = $('list'), empty = $('empty'), input = $('input');
+    const clearRow = $('clearRow'), clearBtn = $('clear'), confirmBox = $('confirm');
+    const toast = $('toast');
 
-      function save() {
-        try { localStorage.setItem(KEY, JSON.stringify(todos)); } catch (e) {}
-      }
+    const renderDate = () => {
+      const d = new Date();
+      const days = ['일', '월', '화', '수', '목', '금', '토'];
+      $('today').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ')';
+    };
 
-      var todos = load();
+    const showConfirm = on => {
+      clearBtn.hidden = on;
+      confirmBox.hidden = !on;
+    };
 
-      // 날짜가 바뀌었으면 완료한 항목만 정리
-      function rollover() {
-        var today = todayKey();
-        var last = localStorage.getItem(DATE_KEY);
-        if (last && last !== today) {
-          todos = todos.filter(function (t) { return !t.done; });
-          save();
-        }
-        localStorage.setItem(DATE_KEY, today);
-      }
+    const showToast = text => {
+      $('toastText').textContent = text;
+      toast.hidden = false;
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => { toast.hidden = true; lastDeleted = null; }, 5000);
+    };
 
-      var $ = function (id) { return document.getElementById(id); };
-      var list = $('list'), empty = $('empty'), input = $('input'), clearBtn = $('clear');
+    const render = () => {
+      list.textContent = '';
+      const sorted = todos.slice().sort((a, b) => (a.done - b.done) || (a.createdAt - b.createdAt));
 
-      function renderDate() {
-        var d = new Date();
-        var days = ['일', '월', '화', '수', '목', '금', '토'];
-        $('today').textContent = (d.getMonth() + 1) + '월 ' + d.getDate() + '일 (' + days[d.getDay()] + ')';
-      }
+      for (const t of sorted) {
+        const li = document.createElement('li');
+        if (t.done) li.className = 'done';
 
-      function render() {
-        list.textContent = '';
-        var sorted = todos.slice().sort(function (a, b) {
-          return (a.done - b.done) || (a.createdAt - b.createdAt);
+        const label = document.createElement('label');
+        const cb = document.createElement('input');
+        cb.type = 'checkbox';
+        cb.checked = !!t.done;
+        cb.addEventListener('change', () => { t.done = cb.checked; save(); render(); });
+        const span = document.createElement('span');
+        span.className = 'text';
+        span.textContent = t.text;
+        label.append(cb, span);
+
+        const del = document.createElement('button');
+        del.className = 'del';
+        del.type = 'button';
+        del.textContent = '✕';
+        del.setAttribute('aria-label', '"' + t.text + '" 삭제');
+        del.addEventListener('click', () => {
+          lastDeleted = [t];
+          todos = todos.filter(x => x.id !== t.id);
+          save(); render();
+          showToast('"' + t.text + '" 삭제됨');
         });
 
-        sorted.forEach(function (t) {
-          var li = document.createElement('li');
-          if (t.done) li.className = 'done';
-
-          var label = document.createElement('label');
-          var cb = document.createElement('input');
-          cb.type = 'checkbox';
-          cb.checked = t.done;
-          cb.addEventListener('change', function () {
-            t.done = cb.checked;
-            save(); render();
-          });
-          var span = document.createElement('span');
-          span.className = 'text';
-          span.textContent = t.text;
-          label.appendChild(cb);
-          label.appendChild(span);
-
-          var del = document.createElement('button');
-          del.className = 'del';
-          del.type = 'button';
-          del.textContent = '✕';
-          del.setAttribute('aria-label', '"' + t.text + '" 삭제');
-          del.addEventListener('click', function () {
-            todos = todos.filter(function (x) { return x.id !== t.id; });
-            save(); render();
-          });
-
-          li.appendChild(label);
-          li.appendChild(del);
-          list.appendChild(li);
-        });
-
-        var total = todos.length;
-        var done = todos.filter(function (t) { return t.done; }).length;
-        empty.hidden = total > 0;
-        clearBtn.hidden = done === 0;
-
-        var pct = total ? Math.round(done / total * 100) : 0;
-        $('bar').style.width = pct + '%';
-        if (!total) {
-          $('progressLabel').textContent = '할 일이 없어요';
-          $('progressPct').textContent = '';
-        } else if (done === total) {
-          $('progressLabel').textContent = '모두 완료! 수고하셨어요 🎉';
-          $('progressPct').textContent = '100%';
-        } else {
-          $('progressLabel').textContent = total + '개 중 ' + done + '개 완료';
-          $('progressPct').textContent = pct + '%';
-        }
+        li.append(label, del);
+        list.appendChild(li);
       }
 
-      $('form').addEventListener('submit', function (e) {
-        e.preventDefault();
-        var text = input.value.trim();
-        if (!text) { input.focus(); return; }
-        todos.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), text: text, done: false, createdAt: Date.now() });
-        input.value = '';
+      const total = todos.length;
+      const done = todos.filter(t => t.done).length;
+      empty.hidden = total > 0;
+      clearRow.hidden = done === 0;
+      if (done === 0) showConfirm(false);
+
+      const pct = total ? Math.round(done / total * 100) : 0;
+      $('bar').style.width = pct + '%';
+      if (!total) {
+        $('progressLabel').textContent = '할 일이 없어요';
+        $('progressPct').textContent = '';
+      } else if (done === total) {
+        $('progressLabel').textContent = '모두 완료! 수고하셨어요';
+        $('progressPct').textContent = '100%';
+      } else {
+        $('progressLabel').textContent = total + '개 중 ' + done + '개 완료';
+        $('progressPct').textContent = pct + '%';
+      }
+    };
+
+    $('form').addEventListener('submit', e => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) { input.focus(); return; }
+      todos.push({ id: Date.now() + '-' + Math.random().toString(36).slice(2, 7), text, done: false, createdAt: Date.now() });
+      input.value = '';
+      save(); render();
+      input.focus();
+    });
+
+    clearBtn.addEventListener('click', () => { showConfirm(true); $('confirmNo').focus(); });
+    $('confirmNo').addEventListener('click', () => { showConfirm(false); clearBtn.focus(); });
+    $('confirmYes').addEventListener('click', () => {
+      const removed = todos.filter(t => t.done);
+      todos = todos.filter(t => !t.done);
+      lastDeleted = removed;
+      save(); render();
+      showToast('완료 항목 ' + removed.length + '개 지움');
+    });
+
+    $('undo').addEventListener('click', () => {
+      if (lastDeleted) {
+        todos = todos.concat(lastDeleted);
+        lastDeleted = null;
         save(); render();
-        input.focus();
-      });
+      }
+      toast.hidden = true;
+      clearTimeout(toastTimer);
+    });
 
-      clearBtn.addEventListener('click', function () {
-        if (!confirm('완료한 항목을 모두 지울까요?')) return;
-        todos = todos.filter(function (t) { return !t.done; });
-        save(); render();
-      });
+    // 페이지를 켜둔 채로 날짜가 바뀌는 경우 대비
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') { rollover(); renderDate(); render(); }
+    });
 
-      // 페이지를 켜둔 채로 날짜가 바뀌는 경우 대비
-      document.addEventListener('visibilitychange', function () {
-        if (document.visibilityState === 'visible') { rollover(); renderDate(); render(); }
-      });
-
-      rollover();
-      renderDate();
-      render();
-    })();
+    rollover();
+    renderDate();
+    render();
+  }
   </script>
 </body>
 </html>
